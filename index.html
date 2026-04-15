@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>立騰物流有限公司 — 職缺招募</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0D2340;
+    --orange: #E8600A;
+    --orange-light: #FFF0E6;
+    --text: #1a1a1a;
+    --muted: #555;
+    --border: #e0ddd8;
+    --bg: #F7F6F3;
+    --white: #fff;
+  }
+  body { font-family: 'Noto Sans TC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+  .hero {
+    background: var(--navy);
+    color: #fff;
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(232,96,10,0.15);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: 60px; bottom: -80px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(232,96,10,0.09);
+  }
+  .hero-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 1; }
+  .company-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 13px;
+    margin-bottom: 1.5rem;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #4cdb9a; display: inline-block; }
+  .hero h1 {
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 span { color: #F78C3F; }
+  .hero-sub { font-size: 15px; color: rgba(255,255,255,0.7); margin-bottom: 2rem; }
+  .hero-stats { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 0.75rem 1.25rem;
+    min-width: 130px;
+  }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.55); letter-spacing: 0.05em; margin-bottom: 2px; }
+  .stat-value { font-size: 1.2rem; font-weight: 700; color: #fff; }
+  .stat-value span { font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.65); margin-left: 2px; }
+
+  .content { max-width: 680px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  .tag {
+    display: inline-block;
+    background: var(--orange-light);
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+
+  .card {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title::before {
+    content: '';
+    width: 4px; height: 18px;
+    background: var(--orange);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  ul.checklist { list-style: none; padding: 0; }
+  ul.checklist li {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    color: #333;
+    padding: 5px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+  ul.checklist li:last-child { border-bottom: none; }
+  ul.checklist li::before {
+    content: '✓';
+    color: var(--orange);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .notice {
+    background: #FFF8F5;
+    border-left: 3px solid var(--orange);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem;
+    font-size: 13.5px;
+    color: #5a3000;
+    margin-bottom: 1.25rem;
+    line-height: 1.7;
+  }
+
+  .salary-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 0.5rem; }
+  .salary-amount { font-size: 2rem; font-weight: 700; color: var(--navy); }
+  .salary-unit { font-size: 14px; color: var(--muted); }
+  .salary-note { font-size: 13px; color: var(--muted); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 1.25rem; }
+  .info-chip {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.875rem 1rem;
+  }
+  .chip-label { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .chip-value { font-size: 14px; font-weight: 500; color: var(--navy); }
+
+  .cta {
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: #fff;
+    margin-top: 1.5rem;
+  }
+  .cta h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .cta p { font-size: 13.5px; color: rgba(255,255,255,0.65); margin-bottom: 1.25rem; }
+  .cta-phone {
+    display: inline-block;
+    background: var(--orange);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 0.75rem 2rem;
+    border-radius: 999px;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.75rem;
+  }
+  .cta-note { font-size: 12px; color: rgba(255,255,255,0.45); }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 1.5rem 1rem;
+    border-top: 0.5px solid var(--border);
+    max-width: 680px;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="company-badge">
+      <span class="dot"></span>
+      立騰物流有限公司 · 統編 69643464
+    </div>
+    <h1>倉儲作業人員<br><span>現正熱烈招募中</span></h1>
+    <p class="hero-sub">桃園市龜山區 · 日班制 · 長期穩定職缺</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-label">月薪</div>
+        <div class="stat-value">35,000 <span>元起</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">月休</div>
+        <div class="stat-value">8天 <span>以上</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">加班費</div>
+        <div class="stat-value">依勞基法 <span>計算</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <div style="margin-bottom: 1.25rem; margin-top: 0.5rem;">
+    <span class="tag">無需經驗</span>
+    <span class="tag">公司培訓</span>
+    <span class="tag">勞健保齊全</span>
+    <span class="tag">準時發薪</span>
+    <span class="tag">三節獎金</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">薪資與工時</div>
+    <div class="salary-row">
+      <div class="salary-amount">NT$ 35,000</div>
+      <div class="salary-unit">/ 月</div>
+    </div>
+    <div class="salary-note" style="margin-bottom:1rem;">依法給付，不低於基本工資 · 準時發薪不拖欠</div>
+    <div class="grid-2">
+      <div class="info-chip">
+        <div class="chip-label">工作時間</div>
+        <div class="chip-value">08:30 — 17:30</div>
+      </div>
+      <div class="info-chip">
+        <div class="chip-label">休息時間</div>
+        <div class="chip-value">含1小時休息</div>
+      </div>
+      <div class="info-chip">
+        <div class="chip-label">排班方式</div>
+        <div class="chip-value">公司統一排班</div>
+      </div>
+      <div class="info-chip">
+        <div class="chip-label">工作地點</div>
+        <div class="chip-value">桃園市龜山區</div>
+      </div>
+    </div>
+    <div style="font-size:12.5px; color:var(--muted);">加班費：前2小時 × 1.33倍 · 第3小時起 × 1.66倍</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">工作內容</div>
+    <ul class="checklist">
+      <li>貨物進出庫作業，含搬運、堆疊、裝卸（需具備基本體力負荷）</li>
+      <li>商品分類、整理、人工搬移上架（含較重貨物協同作業）</li>
+      <li>庫存盤點與整理（全倉區輪流作業，無固定工作站）</li>
+      <li>依主管排班輪調各工作區，不得自行選擇作業項目</li>
+      <li>主管交辦之倉儲事項（需服從工作分配）</li>
+    </ul>
+  </div>
+
+  <div class="notice">
+    ⚠️ 本職缺為<strong>全方位倉儲作業員</strong>，工作內容依當日需求由主管統一分配，包含搬運重物（單次約 15–25 公斤）、高頻次走動、站立作業，請確認體能狀況符合後再應徵，謝謝。
+  </div>
+
+  <div class="card">
+    <div class="card-title">職務條件</div>
+    <ul class="checklist">
+      <li>無經驗可，公司提供完整培訓</li>
+      <li>具責任感、細心，不挑工作、不挑班次</li>
+      <li>需能配合全區輪調，無法指定工作項目或貨物類型</li>
+      <li>具備基本搬運體力（單次負重約 15–25 公斤）</li>
+      <li>可配合團隊作業</li>
+      <li>有倉儲或物流經驗者佳（非必要）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">休假制度</div>
+    <ul class="checklist">
+      <li>依《勞動基準法》規定排休</li>
+      <li>月休 8 天以上（含例假＋休息日）</li>
+      <li>國定假日依規定給假或核發加班費</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">福利待遇</div>
+    <ul class="checklist">
+      <li>依法投保勞保、健保</li>
+      <li>勞退 6% 提撥</li>
+      <li>三節獎金／禮品（依公司營運狀況）</li>
+      <li>不定期員工聚餐</li>
+      <li>穩定工作環境，長期發展機會</li>
+    </ul>
+  </div>
+
+  <div class="cta">
+    <h3>有興趣？直接聯絡我們</h3>
+    <p>直接私訊或來電，我們盡快回覆您</p>
+    <a class="cta-phone" href="tel:0930176551">📞 0930-176-551</a>
+    <div class="cta-note">立騰物流有限公司 · 統編 69643464</div>
+  </div>
+
+</div>
+
+<footer>
+  © 立騰物流有限公司 · 桃園市龜山區楓樹里11鄰中坑611-3號
+</footer>
+
+</body>
+</html>
+
+
